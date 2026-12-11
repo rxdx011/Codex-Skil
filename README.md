@@ -17,6 +17,7 @@ Não há percentual de economia garantido: carregar uma skill também consome to
 | `roblox-remote-security` | Criar ou revisar RemoteEvents e RemoteFunctions com autoridade no servidor. |
 | `roblox-data-persistence` | Salvar dados de jogadores com DataStoreService, sessões e autosave. |
 | `roblox-ui` | Construir interfaces (GUI) que funcionem em PC, celular e console. |
+| `roblox-ui-review` | Revisar uma interface Roblox sem editar nada, com veredito SHIP, FIX FIRST ou REDO. |
 | `roblox-validation` | Escolher e rodar verificações (formatação, lint, tipos, build) antes de concluir. |
 | `roblox-game-growth` | Planejar onboarding, retenção, jogo com amigos, página da loja e atualizações para melhorar a descoberta. |
 | `figcraft-design` | Criar telas e protótipos de interface com o editor FigCraft via MCP, como alternativa ao Figma. |
@@ -27,10 +28,10 @@ As skills `roblox-*` seguem o mesmo formato `SKILL.md`. Para o Claude Code, inst
 
 ```bash
 # Só neste projeto
-python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth
+python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review
 
 # Para todos os seus projetos
-python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth
+python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review
 ```
 
 Inicie uma nova sessão do Claude Code depois de instalar. As skills são sugeridas automaticamente pela descrição; você também pode pedir explicitamente, por exemplo: `Use a skill roblox-remote-security para revisar este RemoteEvent.`
@@ -46,6 +47,8 @@ claude mcp add figcraft -- /caminho/para/figcraft-cli mcp
 ```
 
 No app Claude Desktop, adicione o mesmo comando em Settings > Developer > Edit Config, conforme `docs/mcp.md` do FigCraft.
+
+As regras de `roblox-ui` e `roblox-ui-review` foram inspiradas no projeto [isaiahagi/roblox-ui-skill](https://github.com/isaiahagi/roblox-ui-skill) (licença MIT), reescritas e resumidas. Não copiamos o código dele: o próprio autor avisa que o linter, a auditoria e o kit ainda não foram executados.
 
 ## Instalação
 
