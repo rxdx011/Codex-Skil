@@ -20,6 +20,7 @@ Não há percentual de economia garantido: carregar uma skill também consome to
 | `roblox-ui-review` | Revisar uma interface Roblox sem editar nada, com veredito SHIP, FIX FIRST ou REDO. |
 | `roblox-blender-assets` | Modelar, texturizar (PBR) e exportar props 3D realistas do Blender para o Roblox Studio. |
 | `roblox-ugc-creator` | Criar itens UGC (acessórios, roupas em camadas, roupas clássicas) perguntando o estilo: realista, clássico com studs, low-poly e outros. |
+| `roblox-textures` | Criar e conferir texturas (materiais que repetem, mapas PBR, studs, roupas clássicas); inclui um script que gera texturas simples. |
 | `roblox-validation` | Escolher e rodar verificações (formatação, lint, tipos, build) antes de concluir. |
 | `roblox-game-growth` | Planejar onboarding, retenção, jogo com amigos, página da loja e atualizações para melhorar a descoberta. |
 | `figcraft-design` | Criar telas e protótipos de interface com o editor FigCraft via MCP, como alternativa ao Figma. |
@@ -30,10 +31,10 @@ As skills `roblox-*` seguem o mesmo formato `SKILL.md`. Para o Claude Code, inst
 
 ```bash
 # Só neste projeto
-python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets --skill roblox-ugc-creator
+python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets --skill roblox-ugc-creator --skill roblox-textures
 
 # Para todos os seus projetos
-python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets --skill roblox-ugc-creator
+python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets --skill roblox-ugc-creator --skill roblox-textures
 ```
 
 Inicie uma nova sessão do Claude Code depois de instalar. As skills são sugeridas automaticamente pela descrição; você também pode pedir explicitamente, por exemplo: `Use a skill roblox-remote-security para revisar este RemoteEvent.`
@@ -55,6 +56,8 @@ As regras de `roblox-ui` e `roblox-ui-review` foram inspiradas no projeto [isaia
 `roblox-blender-assets` usa ideias de fluxo (modelagem não destrutiva, nomes, limpeza, validação antes de exportar) de [arjun988/blender-skills](https://github.com/arjun988/blender-skills), [codephobiia/claude-roblox-game-studio](https://github.com/codephobiia/claude-roblox-game-studio) e [ohzw/roblox-dev-skills](https://github.com/ohzw/roblox-dev-skills), todos MIT, reescritas com as nossas palavras. Não copiamos os números de polígonos e texturas deles (valores de jogos AAA) nem as configurações de exportação genéricas, porque diferem do que o Roblox recomenda. As regras de exportação vêm de trechos da documentação oficial do Roblox e devem ser conferidas na versão atual.
 
 `roblox-ugc-creator` se baseia no fluxo de [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (skill Roblox Avatar Creator, MIT), reescrito, e em trechos da documentação oficial do Roblox que apareceram em buscas. As especificações de UGC mudam e algumas fontes divergem (por exemplo, o tamanho máximo de textura): a skill manda conferir a especificação atual antes de modelar e não foi testada no Studio.
+
+`roblox-textures` inclui `scripts/make_texture.py` (Pillow e numpy), escrito para este repositório e testado: gera cor sólida, ruído que repete sem emenda, padrão de studs e mapas de normal e rugosidade derivados de uma imagem. Ele gera texturas simples; não faz pintura realista nem substitui um programa de texturização.
 
 ## Instalação
 
