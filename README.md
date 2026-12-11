@@ -18,6 +18,7 @@ Não há percentual de economia garantido: carregar uma skill também consome to
 | `roblox-data-persistence` | Salvar dados de jogadores com DataStoreService, sessões e autosave. |
 | `roblox-ui` | Construir interfaces (GUI) que funcionem em PC, celular e console. |
 | `roblox-ui-review` | Revisar uma interface Roblox sem editar nada, com veredito SHIP, FIX FIRST ou REDO. |
+| `roblox-blender-assets` | Modelar, texturizar (PBR) e exportar props 3D realistas do Blender para o Roblox Studio. |
 | `roblox-validation` | Escolher e rodar verificações (formatação, lint, tipos, build) antes de concluir. |
 | `roblox-game-growth` | Planejar onboarding, retenção, jogo com amigos, página da loja e atualizações para melhorar a descoberta. |
 | `figcraft-design` | Criar telas e protótipos de interface com o editor FigCraft via MCP, como alternativa ao Figma. |
@@ -28,10 +29,10 @@ As skills `roblox-*` seguem o mesmo formato `SKILL.md`. Para o Claude Code, inst
 
 ```bash
 # Só neste projeto
-python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review
+python3 scripts/install.py --dest .claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets
 
 # Para todos os seus projetos
-python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review
+python3 scripts/install.py --dest ~/.claude/skills --skill roblox-project-setup --skill roblox-luau-scripting --skill roblox-remote-security --skill roblox-data-persistence --skill roblox-ui --skill roblox-validation --skill roblox-game-growth --skill roblox-ui-review --skill roblox-blender-assets
 ```
 
 Inicie uma nova sessão do Claude Code depois de instalar. As skills são sugeridas automaticamente pela descrição; você também pode pedir explicitamente, por exemplo: `Use a skill roblox-remote-security para revisar este RemoteEvent.`
@@ -49,6 +50,8 @@ claude mcp add figcraft -- /caminho/para/figcraft-cli mcp
 No app Claude Desktop, adicione o mesmo comando em Settings > Developer > Edit Config, conforme `docs/mcp.md` do FigCraft.
 
 As regras de `roblox-ui` e `roblox-ui-review` foram inspiradas no projeto [isaiahagi/roblox-ui-skill](https://github.com/isaiahagi/roblox-ui-skill) (licença MIT), reescritas e resumidas. Não copiamos o código dele: o próprio autor avisa que o linter, a auditoria e o kit ainda não foram executados.
+
+`roblox-blender-assets` usa ideias de fluxo (modelagem não destrutiva, nomes, limpeza, validação antes de exportar) de [arjun988/blender-skills](https://github.com/arjun988/blender-skills), [codephobiia/claude-roblox-game-studio](https://github.com/codephobiia/claude-roblox-game-studio) e [ohzw/roblox-dev-skills](https://github.com/ohzw/roblox-dev-skills), todos MIT, reescritas com as nossas palavras. Não copiamos os números de polígonos e texturas deles (valores de jogos AAA) nem as configurações de exportação genéricas, porque diferem do que o Roblox recomenda. As regras de exportação vêm de trechos da documentação oficial do Roblox e devem ser conferidas na versão atual.
 
 ## Instalação
 
