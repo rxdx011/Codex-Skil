@@ -5,7 +5,7 @@ description: Use when modeling, texturing and exporting realistic 3D props or en
 
 # Roblox 3D assets from Blender
 
-Covers static props and environment meshes. Rigid accessories, layered clothing and avatar characters have separate Roblox specifications; check the current Roblox docs for them.
+Covers static props and environment meshes. Rigid accessories, layered clothing and avatar characters have separate Roblox specifications; use `roblox-ugc-creator` for them.
 
 1. Brief first: asset type, style, camera distance and budget. Ask for a reference image or photo when realism matters.
 2. Scale: build next to a reference of a Roblox character, pick one scale convention for the project, and verify the imported size in Studio. Never trust default scale.
